@@ -15,6 +15,12 @@ jobs:
       - name: Select latest Xcode
         run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer || true
 
+      - name: Ensure AppIcon assets exist
+        run: |
+          if [ -f "iGreenLight/Platforms/iOS/Assets.xcassets/AppIcon.appiconset/AppIcon.png" ] && [ -d "iGreenLight/Platforms/macOS/Assets.xcassets/AppIcon.appiconset" ]; then
+            cp "iGreenLight/Platforms/iOS/Assets.xcassets/AppIcon.appiconset/AppIcon.png" "iGreenLight/Platforms/macOS/Assets.xcassets/AppIcon.appiconset/" || true
+          fi
+
       - name: Build iOS App
         run: |
           xcodebuild \
